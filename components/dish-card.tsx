@@ -10,6 +10,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ShoppingCart, Plus, Minus, Clock, Leaf, Wheat, Milk } from "lucide-react"
 import { v4 as uuidv4 } from "uuid"
+import { formatINR } from "@/lib/utils"
 
 interface DishCardProps {
   dish: Dish
@@ -72,7 +73,7 @@ export function DishCard({ dish }: DishCardProps) {
           <Link href={`/dishes/${dish.id}`} className="hover:underline">
             <h3 className="font-semibold text-lg">{dish.name}</h3>
           </Link>
-          <span className="font-bold text-primary">${dish.price.toFixed(2)}</span>
+          <span className="font-bold text-primary">{formatINR(dish.price)}</span>
         </div>
         <p className="text-muted-foreground text-sm mb-4">{dish.description}</p>
 

@@ -16,7 +16,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export default function DishesPage() {
   const [searchTerm, setSearchTerm] = useState("")
-  const [priceRange, setPriceRange] = useState([0, 20])
+  const [priceRange, setPriceRange] = useState([0, 500])
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
   const [dietaryFilters, setDietaryFilters] = useState<string[]>([])
   const [activeTab, setActiveTab] = useState("all")

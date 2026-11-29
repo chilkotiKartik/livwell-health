@@ -94,7 +94,7 @@ export default function ContactPage() {
                       <Input
                         id="name"
                         name="name"
-                        placeholder="John Doe"
+                        placeholder="Rahul Sharma"
                         value={formData.name}
                         onChange={handleChange}
                         required
@@ -106,7 +106,7 @@ export default function ContactPage() {
                         id="email"
                         name="email"
                         type="email"
-                        placeholder="john@example.com"
+                        placeholder="rahul@example.com"
                         value={formData.email}
                         onChange={handleChange}
                         required
@@ -197,7 +197,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold">Our Location</h3>
-                      <p className="text-muted-foreground">123 Juice Street, Healthy City, HC 12345</p>
+                      <p className="text-muted-foreground">12, Green Park Main Road, Hauz Khas, New Delhi - 110016</p>
                     </div>
                   </div>
 
@@ -207,7 +207,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold">Phone Number</h3>
-                      <p className="text-muted-foreground">(123) 456-7890</p>
+                      <p className="text-muted-foreground">+91 98765 43210</p>
                       <p className="text-muted-foreground">Mon-Fri, 9am-6pm</p>
                     </div>
                   </div>

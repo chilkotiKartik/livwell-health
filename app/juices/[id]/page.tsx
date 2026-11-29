@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ShoppingCart, Plus, Minus, ArrowLeft } from "lucide-react"
 import { Star } from "lucide-react"
+import { formatINR } from "@/lib/utils"
 
 export default function JuiceDetailPage() {
   const params = useParams()
@@ -75,7 +76,7 @@ export default function JuiceDetailPage() {
               </div>
 
               <h1 className="text-3xl font-bold mb-2">{juice.name}</h1>
-              <div className="text-2xl font-bold text-primary mb-4">${juice.price.toFixed(2)}</div>
+              <div className="text-2xl font-bold text-primary mb-4">{formatINR(juice.price)}</div>
 
               <p className="text-muted-foreground mb-6">{juice.description}</p>
 
@@ -148,7 +149,7 @@ export default function JuiceDetailPage() {
                   <div className="space-y-2">
                     <div className="flex justify-between border-b pb-2">
                       <span>Serving Size</span>
-                      <span>8 fl oz (240ml)</span>
+                      <span>240 ml</span>
                     </div>
                     <div className="flex justify-between border-b pb-2">
                       <span>Calories</span>
@@ -185,7 +186,7 @@ export default function JuiceDetailPage() {
                 <div className="space-y-6">
                   <div className="border-b pb-6">
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="font-semibold">Jane D.</div>
+                      <div className="font-semibold">Neha S.</div>
                       <div className="text-muted-foreground text-sm">Verified Purchase</div>
                     </div>
                     <div className="flex mb-2">
@@ -200,7 +201,7 @@ export default function JuiceDetailPage() {
                   </div>
                   <div className="border-b pb-6">
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="font-semibold">Mark T.</div>
+                      <div className="font-semibold">Vikram R.</div>
                       <div className="text-muted-foreground text-sm">Verified Purchase</div>
                     </div>
                     <div className="flex mb-2">
@@ -218,7 +219,7 @@ export default function JuiceDetailPage() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="font-semibold">Sarah L.</div>
+                      <div className="font-semibold">Pooja K.</div>
                       <div className="text-muted-foreground text-sm">Verified Purchase</div>
                     </div>
                     <div className="flex mb-2">

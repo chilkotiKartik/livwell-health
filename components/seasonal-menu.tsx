@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Leaf, Clock, ArrowRight } from "lucide-react"
+import { formatINR } from "@/lib/utils"
 
 export function SeasonalMenu() {
   const [currentSeason] = useState("Summer")
@@ -72,7 +73,7 @@ export function SeasonalMenu() {
                     <Link href={`/dishes/${dish.id}`} className="hover:underline">
                       <h3 className="font-semibold">{dish.name}</h3>
                     </Link>
-                    <span className="font-bold text-primary">${dish.price.toFixed(2)}</span>
+                    <span className="font-bold text-primary">{formatINR(dish.price)}</span>
                   </div>
                   <p className="text-muted-foreground text-sm mb-3 line-clamp-2">{dish.description}</p>
                   <div className="mt-auto flex items-center text-xs text-muted-foreground">

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Check, Calendar, Utensils, ShoppingBag } from "lucide-react"
+import { formatINR } from "@/lib/utils"
 
 export function MealPlan() {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null)
@@ -14,7 +15,7 @@ export function MealPlan() {
     {
       id: "starter",
       name: "Starter Plan",
-      price: 49.99,
+      price: 1249,
       period: "weekly",
       description: "Perfect for individuals looking to start their healthy eating journey",
       meals: 5,
@@ -26,7 +27,7 @@ export function MealPlan() {
     {
       id: "standard",
       name: "Standard Plan",
-      price: 89.99,
+      price: 2299,
       period: "weekly",
       description: "Our most popular plan with a perfect balance of variety and value",
       meals: 10,
@@ -44,7 +45,7 @@ export function MealPlan() {
     {
       id: "premium",
       name: "Premium Plan",
-      price: 129.99,
+      price: 3299,
       period: "weekly",
       description: "The ultimate healthy eating experience with maximum flexibility",
       meals: 15,
@@ -92,7 +93,7 @@ export function MealPlan() {
                   <div className="mb-4">{plan.icon}</div>
                   <CardTitle>{plan.name}</CardTitle>
                   <div className="flex items-baseline mt-2">
-                    <span className="text-3xl font-bold">${plan.price}</span>
+                    <span className="text-3xl font-bold">{formatINR(plan.price)}</span>
                     <span className="text-sm text-muted-foreground ml-1">/{plan.period}</span>
                   </div>
                   <CardDescription className="mt-2">{plan.description}</CardDescription>

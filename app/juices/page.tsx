@@ -13,10 +13,11 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Search, SlidersHorizontal } from "lucide-react"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
+import { formatINR } from "@/lib/utils"
 
 export default function JuicesPage() {
   const [searchTerm, setSearchTerm] = useState("")
-  const [priceRange, setPriceRange] = useState([0, 10])
+  const [priceRange, setPriceRange] = useState([0, 300])
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
 
   const categories = Array.from(new Set(juices.map((juice) => juice.category)))
@@ -94,15 +95,15 @@ export default function JuicesPage() {
                   <div className="space-y-4">
                     <h3 className="font-medium">Price Range</h3>
                     <Slider
-                      defaultValue={[0, 10]}
-                      max={10}
-                      step={0.5}
+                      defaultValue={[0, 300]}
+                      max={300}
+                      step={10}
                       value={priceRange}
                       onValueChange={setPriceRange}
                     />
                     <div className="flex justify-between">
-                      <span>${priceRange[0].toFixed(2)}</span>
-                      <span>${priceRange[1].toFixed(2)}</span>
+                      <span>{formatINR(priceRange[0])}</span>
+                      <span>{formatINR(priceRange[1])}</span>
                     </div>
                   </div>
 

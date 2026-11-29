@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ShoppingCart, Plus, Minus } from "lucide-react"
+import { formatINR } from "@/lib/utils"
 
 // Map of juice names to Unsplash image URLs
 const juiceImages = {
@@ -80,7 +81,7 @@ export function JuiceCard({ juice }: JuiceCardProps) {
           <Link href={`/juices/${juice.id}`} className="hover:underline">
             <h3 className="font-semibold text-lg">{juice.name}</h3>
           </Link>
-          <span className="font-bold text-primary">${juice.price.toFixed(2)}</span>
+          <span className="font-bold text-primary">{formatINR(juice.price)}</span>
         </div>
         <p className="text-muted-foreground text-sm mb-4">{juice.description}</p>
         <div className="flex flex-wrap gap-1 mb-2">

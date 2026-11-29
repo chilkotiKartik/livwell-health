@@ -15,6 +15,7 @@ import { ShoppingCart, ArrowLeft, ArrowRight, Droplet, Leaf, Sparkles } from "lu
 import { useToast } from "@/components/ui/use-toast"
 import { v4 as uuidv4 } from "uuid"
 import confetti from "canvas-confetti"
+import { formatINR } from "@/lib/utils"
 
 // Define the base options with Unsplash images
 const baseOptions = [
@@ -23,28 +24,28 @@ const baseOptions = [
     name: "Water",
     image: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=200&auto=format",
     color: "#E0F7FA",
-    price: 1.0,
+    price: 40,
   },
   {
     id: "coconut",
     name: "Coconut Water",
     image: "https://images.unsplash.com/photo-1546877625-cb8c71916608?q=80&w=200&auto=format",
     color: "#FFF3E0",
-    price: 2.5,
+    price: 100,
   },
   {
     id: "almond",
     name: "Almond Milk",
     image: "https://images.unsplash.com/photo-1600718374662-0483d2b9da44?q=80&w=200&auto=format",
     color: "#F5F5F5",
-    price: 2.0,
+    price: 80,
   },
   {
     id: "oat",
     name: "Oat Milk",
     image: "https://images.unsplash.com/photo-1635437554856-a1f4b1a4a3b0?q=80&w=200&auto=format",
     color: "#EFEBE9",
-    price: 2.0,
+    price: 80,
   },
 ]
 
@@ -55,35 +56,35 @@ const boosterOptions = [
     name: "Protein Powder",
     image: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?q=80&w=200&auto=format",
     color: "#E8EAF6",
-    price: 1.5,
+    price: 60,
   },
   {
     id: "chia",
     name: "Chia Seeds",
     image: "https://images.unsplash.com/photo-1541687546006-9d3e9c8a0c52?q=80&w=200&auto=format",
     color: "#F3E5F5",
-    price: 1.0,
+    price: 40,
   },
   {
     id: "flax",
     name: "Flax Seeds",
     image: "https://images.unsplash.com/photo-1645633330640-f7a2a28c1d8b?q=80&w=200&auto=format",
     color: "#FFF8E1",
-    price: 1.0,
+    price: 40,
   },
   {
     id: "honey",
     name: "Honey",
     image: "https://images.unsplash.com/photo-1587049352851-8d4e89133924?q=80&w=200&auto=format",
     color: "#FFF9C4",
-    price: 0.75,
+    price: 30,
   },
   {
     id: "ginger",
     name: "Ginger",
     image: "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?q=80&w=200&auto=format",
     color: "#FFFDE7",
-    price: 0.5,
+    price: 20,
   },
 ]
 
@@ -94,35 +95,35 @@ const vegetableOptions = [
     name: "Spinach",
     image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?q=80&w=200&auto=format",
     color: "#E8F5E9",
-    price: 1.0,
+    price: 40,
   },
   {
     id: "kale",
     name: "Kale",
     image: "https://images.unsplash.com/photo-1524179091875-bf99a9a6af57?q=80&w=200&auto=format",
     color: "#F1F8E9",
-    price: 1.0,
+    price: 40,
   },
   {
     id: "celery",
     name: "Celery",
     image: "https://images.unsplash.com/photo-1594057687713-5fd14eed1c17?q=80&w=200&auto=format",
     color: "#F9FBE7",
-    price: 0.75,
+    price: 30,
   },
   {
     id: "cucumber",
     name: "Cucumber",
     image: "https://images.unsplash.com/photo-1604977042946-1eecc30f269e?q=80&w=200&auto=format",
     color: "#E0F2F1",
-    price: 0.75,
+    price: 30,
   },
   {
     id: "carrot",
     name: "Carrot",
     image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?q=80&w=200&auto=format",
     color: "#FFF3E0",
-    price: 0.75,
+    price: 30,
   },
 ]
 
@@ -133,56 +134,56 @@ const fruitOptions = [
     name: "Apple",
     image: "https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?q=80&w=200&auto=format",
     color: "#FFEBEE",
-    price: 1.0,
+    price: 40,
   },
   {
     id: "orange",
     name: "Orange",
     image: "https://images.unsplash.com/photo-1582979512210-99b6a53386f9?q=80&w=200&auto=format",
     color: "#FFF3E0",
-    price: 1.0,
+    price: 40,
   },
   {
     id: "kiwi",
     name: "Kiwi",
     image: "https://images.unsplash.com/photo-1618897996318-5a901fa6ca71?q=80&w=200&auto=format",
     color: "#F1F8E9",
-    price: 1.25,
+    price: 50,
   },
   {
     id: "strawberry",
     name: "Strawberry",
     image: "https://images.unsplash.com/photo-1543528176-61b239494933?q=80&w=200&auto=format",
     color: "#FFEBEE",
-    price: 1.5,
+    price: 60,
   },
   {
     id: "banana",
     name: "Banana",
     image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?q=80&w=200&auto=format",
     color: "#FFFDE7",
-    price: 0.75,
+    price: 30,
   },
   {
     id: "blueberry",
     name: "Blueberry",
     image: "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?q=80&w=200&auto=format",
     color: "#EDE7F6",
-    price: 1.75,
+    price: 70,
   },
   {
     id: "pineapple",
     name: "Pineapple",
     image: "https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?q=80&w=200&auto=format",
     color: "#FFF9C4",
-    price: 1.25,
+    price: 50,
   },
   {
     id: "mango",
     name: "Mango",
     image: "https://images.unsplash.com/photo-1591073113125-e46713c829ed?q=80&w=200&auto=format",
     color: "#FFECB3",
-    price: 1.5,
+    price: 60,
   },
 ]
 
@@ -571,7 +572,7 @@ export default function CreateJuicePage() {
                               </div>
                               <div className="p-2 text-center bg-background">
                                 <span className="font-medium text-sm">{item.name}</span>
-                                <div className="text-xs text-muted-foreground">${item.price.toFixed(2)}</div>
+                                <div className="text-xs text-muted-foreground">{formatINR(item.price)}</div>
                               </div>
                             </motion.div>
                           ))}
@@ -652,7 +653,7 @@ export default function CreateJuicePage() {
                           <div className="pt-4 border-t">
                             <div className="flex justify-between mb-4">
                               <span className="font-medium">Total Price:</span>
-                              <span className="font-bold text-primary">${calculatePrice().toFixed(2)}</span>
+                              <span className="font-bold text-primary">{formatINR(calculatePrice())}</span>
                             </div>
                           </div>
                         </div>
@@ -812,7 +813,7 @@ export default function CreateJuicePage() {
 
                     <div>
                       <h4 className="font-medium">Estimated Price</h4>
-                      <p className="text-xl font-bold text-primary">${calculatePrice().toFixed(2)}</p>
+                      <p className="text-xl font-bold text-primary">{formatINR(calculatePrice())}</p>
                     </div>
                   </div>
                 </CardContent>
