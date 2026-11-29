@@ -17,6 +17,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { useToast } from "@/components/ui/use-toast"
 import { User, Package, LogOut } from "lucide-react"
+import { formatINR } from "@/lib/utils"
 
 export default function ProfilePage() {
   const { user, logout, updateProfile, isLoading } = useAuth()
@@ -186,14 +187,14 @@ export default function ProfilePage() {
                                     <span>
                                       {item.quantity} x {item.isCustom ? item.customName : "Juice"}
                                     </span>
-                                    <span>${(item.price * item.quantity).toFixed(2)}</span>
+                                    <span>{formatINR(item.price * item.quantity)}</span>
                                   </div>
                                 ))}
                               </div>
 
                               <div className="pt-2 border-t flex justify-between">
                                 <span className="font-medium">Total</span>
-                                <span className="font-bold">${order.total.toFixed(2)}</span>
+                                <span className="font-bold">{formatINR(order.total)}</span>
                               </div>
 
                               <div className="pt-2 text-sm text-muted-foreground">

@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Trash, Plus, Minus, ShoppingBag, ArrowRight } from "lucide-react"
 import { dishes } from "@/lib/data"
+import { formatINR, getDeliveryFee, FREE_DELIVERY_THRESHOLD } from "@/lib/utils"
 
 export default function CartPage() {
   const { items, removeFromCart, updateQuantity, subtotal, clearCart } = useCart()
@@ -22,12 +23,12 @@ export default function CartPage() {
   const [promoCode, setPromoCode] = useState("")
   const [discount, setDiscount] = useState(0)
 
-  const shipping = 5.99
+  const shipping = getDeliveryFee(subtotal)
   const total = subtotal + shipping - discount
 
   const handleApplyPromo = () => {
     if (promoCode.toLowerCase() === "juice10") {
-      const discountAmount = subtotal * 0.1
+      const discountAmount = Math.round(subtotal * 0.1)
       setDiscount(discountAmount)
     } else {
       setDiscount(0)
@@ -118,7 +119,7 @@ export default function CartPage() {
                           <h3 className="font-semibold">
                             {isCustom ? item.customName : juice ? juice.name : dish ? dish.name : "Item"}
                           </h3>
-                          <span className="font-bold">${(item.price * item.quantity).toFixed(2)}</span>
+                          <span className="font-bold">{formatINR(item.price * item.quantity)}</span>
                         </div>
 
                         {isCustom && item.customIngredients && (
@@ -189,24 +190,30 @@ export default function CartPage() {
                 <div className="space-y-4">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Subtotal</span>
-                    <span>${subtotal.toFixed(2)}</span>
+                    <span>{formatINR(subtotal)}</span>
                   </div>
 
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Shipping</span>
-                    <span>${shipping.toFixed(2)}</span>
+                    <span className="text-muted-foreground">Delivery</span>
+                    <span>{shipping === 0 ? <span className="text-green-600">FREE</span> : formatINR(shipping)}</span>
                   </div>
+
+                  {shipping > 0 && (
+                    <p className="text-xs text-muted-foreground">
+                      Add {formatINR(FREE_DELIVERY_THRESHOLD - subtotal)} more for free delivery
+                    </p>
+                  )}
 
                   {discount > 0 && (
                     <div className="flex justify-between text-green-600">
                       <span>Discount</span>
-                      <span>-${discount.toFixed(2)}</span>
+                      <span>-{formatINR(discount)}</span>
                     </div>
                   )}
 
                   <div className="pt-4 border-t flex justify-between font-bold">
                     <span>Total</span>
-                    <span>${total.toFixed(2)}</span>
+                    <span>{formatINR(total)}</span>
                   </div>
 
                   <div className="pt-4">

@@ -64,7 +64,7 @@ export default function SignupPage() {
                   <Label htmlFor="name">Name</Label>
                   <Input
                     id="name"
-                    placeholder="John Doe"
+                    placeholder="Rahul Sharma"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required

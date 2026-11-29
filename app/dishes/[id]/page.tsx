@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ShoppingCart, Plus, Minus, ArrowLeft, Clock, Leaf, Wheat, Milk } from "lucide-react"
 import { v4 as uuidv4 } from "uuid"
+import { formatINR } from "@/lib/utils"
 
 export default function DishDetailPage() {
   const params = useParams()
@@ -102,7 +103,7 @@ export default function DishDetailPage() {
               </div>
 
               <h1 className="text-3xl font-bold mb-2">{dish.name}</h1>
-              <div className="text-2xl font-bold text-primary mb-4">${dish.price.toFixed(2)}</div>
+              <div className="text-2xl font-bold text-primary mb-4">{formatINR(dish.price)}</div>
 
               <p className="text-muted-foreground mb-6">{dish.description}</p>
 
@@ -229,7 +230,7 @@ export default function DishDetailPage() {
                 <div className="space-y-6">
                   <div className="border-b pb-6">
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="font-semibold">Alex M.</div>
+                      <div className="font-semibold">Aditya M.</div>
                       <div className="text-muted-foreground text-sm">Verified Purchase</div>
                     </div>
                     <div className="flex mb-2">
@@ -256,7 +257,7 @@ export default function DishDetailPage() {
                   </div>
                   <div className="border-b pb-6">
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="font-semibold">Jamie L.</div>
+                      <div className="font-semibold">Sneha J.</div>
                       <div className="text-muted-foreground text-sm">Verified Purchase</div>
                     </div>
                     <div className="flex mb-2">
@@ -297,7 +298,7 @@ export default function DishDetailPage() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="font-semibold">Taylor K.</div>
+                      <div className="font-semibold">Karan T.</div>
                       <div className="text-muted-foreground text-sm">Verified Purchase</div>
                     </div>
                     <div className="flex mb-2">

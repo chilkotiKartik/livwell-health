@@ -17,6 +17,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Separator } from "@/components/ui/separator"
 import { useToast } from "@/components/ui/use-toast"
 import { CreditCard, Banknote } from "lucide-react"
+import { formatINR, getDeliveryFee } from "@/lib/utils"
 
 export default function CheckoutPage() {
   const { user } = useAuth()
@@ -36,7 +37,7 @@ export default function CheckoutPage() {
 
   const [isLoading, setIsLoading] = useState(false)
 
-  const shipping = 5.99
+  const shipping = getDeliveryFee(subtotal)
   const total = subtotal + shipping
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -66,7 +67,7 @@ export default function CheckoutPage() {
         total,
         status: "pending",
         paymentMethod: formData.paymentMethod as "cod" | "upi",
-        address: `${formData.address}, ${formData.city}, ${formData.zipCode}`,
+        address: `${formData.address}, ${formData.city} - ${formData.zipCode}`,
         phone: formData.phone,
       })
 
@@ -133,7 +134,15 @@ export default function CheckoutPage() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="phone">Phone Number</Label>
-                      <Input id="phone" name="phone" value={formData.phone} onChange={handleChange} required />
+                      <Input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        placeholder="+91 98765 43210"
+                        required
+                      />
                     </div>
                   </CardContent>
                 </Card>
@@ -154,8 +163,19 @@ export default function CheckoutPage() {
                         <Input id="city" name="city" value={formData.city} onChange={handleChange} required />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="zipCode">ZIP / Postal Code</Label>
-                        <Input id="zipCode" name="zipCode" value={formData.zipCode} onChange={handleChange} required />
+                        <Label htmlFor="zipCode">PIN Code</Label>
+                        <Input
+                          id="zipCode"
+                          name="zipCode"
+                          value={formData.zipCode}
+                          onChange={handleChange}
+                          placeholder="e.g. 110001"
+                          inputMode="numeric"
+                          pattern="[1-9][0-9]{5}"
+                          maxLength={6}
+                          title="Enter a valid 6-digit PIN code"
+                          required
+                        />
                       </div>
                     </div>
                   </CardContent>
@@ -217,7 +237,7 @@ export default function CheckoutPage() {
                         <span>
                           {item.quantity} x {item.isCustom ? item.customName : "Juice"}
                         </span>
-                        <span>${(item.price * item.quantity).toFixed(2)}</span>
+                        <span>{formatINR(item.price * item.quantity)}</span>
                       </div>
                     ))}
                   </div>
@@ -227,11 +247,11 @@ export default function CheckoutPage() {
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Subtotal</span>
-                      <span>${subtotal.toFixed(2)}</span>
+                      <span>{formatINR(subtotal)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Shipping</span>
-                      <span>${shipping.toFixed(2)}</span>
+                      <span className="text-muted-foreground">Delivery</span>
+                      <span>{shipping === 0 ? <span className="text-green-600">FREE</span> : formatINR(shipping)}</span>
                     </div>
                   </div>
 
@@ -239,7 +259,7 @@ export default function CheckoutPage() {
 
                   <div className="flex justify-between font-bold">
                     <span>Total</span>
-                    <span>${total.toFixed(2)}</span>
+                    <span>{formatINR(total)}</span>
                   </div>
                 </CardContent>
               </Card>

@@ -19,8 +19,8 @@ export function JuiceBarLocator() {
     {
       id: "jb1",
       name: "Fresh Squeeze Haven",
-      address: "123 Healthy Street, Downtown",
-      distance: "0.8 miles away",
+      address: "Shop 4, Linking Road, Bandra West, Mumbai",
+      distance: "1.3 km away",
       rating: 4.8,
       hours: "7AM - 8PM",
       image: "https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?q=80&w=1000&auto=format",
@@ -29,8 +29,8 @@ export function JuiceBarLocator() {
     {
       id: "jb2",
       name: "Green Vitality Bar",
-      address: "456 Wellness Avenue, Midtown",
-      distance: "1.2 miles away",
+      address: "80 Feet Road, Koramangala, Bengaluru",
+      distance: "1.9 km away",
       rating: 4.6,
       hours: "8AM - 7PM",
       image: "https://images.unsplash.com/photo-1563304997-8b7d1baa9b2f?q=80&w=1000&auto=format",
@@ -39,8 +39,8 @@ export function JuiceBarLocator() {
     {
       id: "jb3",
       name: "Tropical Juice Oasis",
-      address: "789 Nutrition Blvd, Uptown",
-      distance: "1.5 miles away",
+      address: "Block M, Connaught Place, New Delhi",
+      distance: "2.4 km away",
       rating: 4.9,
       hours: "7AM - 9PM",
       image: "https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?q=80&w=1000&auto=format",
@@ -77,7 +77,7 @@ export function JuiceBarLocator() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Enter your location or zip code"
+                placeholder="Enter your area or PIN code"
                 className="pl-9"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

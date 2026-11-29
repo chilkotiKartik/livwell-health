@@ -10,7 +10,7 @@ export function Testimonials() {
   const testimonials = [
     {
       id: 1,
-      name: "Sarah Johnson",
+      name: "Ananya Iyer",
       avatar: "/images/avatars/avatar-1.png",
       role: "Fitness Enthusiast",
       content:
@@ -19,16 +19,16 @@ export function Testimonials() {
     },
     {
       id: 2,
-      name: "Michael Chen",
+      name: "Arjun Mehta",
       avatar: "/images/avatars/avatar-2.png",
       role: "Busy Professional",
       content:
-        "The Energy Blast is my go-to morning drink. It gives me the perfect boost to start my day without the crash that comes with coffee.",
+        "The Energy Blast is my go-to morning drink. It gives me the perfect boost to start my day without the crash that comes with my usual chai and coffee.",
       rating: 5,
     },
     {
       id: 3,
-      name: "Emily Rodriguez",
+      name: "Kavya Reddy",
       avatar: "/images/avatars/avatar-3.png",
       role: "Yoga Instructor",
       content:
