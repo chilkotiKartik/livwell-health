@@ -17,7 +17,7 @@ export function SeasonalMenu() {
   // Filter dishes based on season - in a real app, this would be dynamic
   const seasonalDishes = dishes
     .filter((dish) =>
-      ["Berry Smoothie Bowl", "Fresh Fruit Cups", "Blueberry Protein Smoothie", "Lemon Herb Salmon"].includes(
+      ["Berry Smoothie Bowl", "Fresh Fruit Cups", "Blueberry Protein Smoothie", "Kerala-Style Grilled Fish"].includes(
         dish.name,
       ),
     )

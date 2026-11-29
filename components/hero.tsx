@@ -96,7 +96,7 @@ export function Hero() {
             <motion.div whileHover={{ y: -5 }} className="h-40 rounded-lg overflow-hidden shadow-lg">
               <Image
                 src="/images/dishes/lemon-salmon.jpg"
-                alt="Lemon Salmon"
+                alt="Kerala-Style Grilled Fish"
                 width={200}
                 height={160}
                 className="w-full h-full object-cover"

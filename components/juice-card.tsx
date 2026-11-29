@@ -19,6 +19,9 @@ const juiceImages = {
   "Berry Bliss": "https://images.unsplash.com/photo-1546173159-315724a31696?q=80&w=500&auto=format",
   "Tropical Paradise": "https://images.unsplash.com/photo-1546173159-315724a31696?q=80&w=500&auto=format",
   "Green Machine": "https://images.unsplash.com/photo-1546173159-315724a31696?q=80&w=500&auto=format",
+  "Aam Panna Cooler": "https://images.unsplash.com/photo-1622597467836-f3e6047cc116?q=80&w=500&auto=format",
+  "Amla Ginger Shot": "https://images.unsplash.com/photo-1600718374662-0483d2b9da44?q=80&w=500&auto=format",
+  "Masala Shikanji": "https://images.unsplash.com/photo-1546173159-315724a31696?q=80&w=500&auto=format",
 }
 
 interface JuiceCardProps {
