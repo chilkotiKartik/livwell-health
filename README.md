@@ -4,7 +4,7 @@
 
 <br />
 
-[![GitHub stars](https://img.shields.io/github/stars/chilkotiKartik/=for-the-badge&logo=github&color=1E293B)](https://github.com/chilkotiKartik/livwell-health/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/chilkotiKartik/livwell-health?style=for-the-badge&logo=github&color=1E293B)](https://github.com/chilkotiKartik/livwell-health/stargazers)
 [![License](https://img.shields.io/badge/License-MIT-0284c7?style=for-the-badge)](LICENSE)
 [![Maintained](https://img.shields.io/badge/Maintained%3F-yes-10b981?style=for-the-badge)](https://github.com/chilkotiKartik/livwell-health)
 [![Author](https://img.shields.io/badge/Author-Kartik%20Chilkoti-6366f1?style=for-the-badge)](https://github.com/chilkotiKartik)
